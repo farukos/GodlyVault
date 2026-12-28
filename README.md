@@ -6,6 +6,9 @@ no fall deaths, no PvP, and `/undo` to put the terrain back.
 
 **Status:** early version. It compiles, but test it on a copy of your world first.
 
+## Download
+Get [GodlyVault-1.0.0.jar](GodlyVault-1.0.0.jar) (click it, then the download button), put it in `plugins/` and restart.
+
 ## Build it
 You need Git, Maven and JDK 21 or newer.
 
