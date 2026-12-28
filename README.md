@@ -1,5 +1,7 @@
 # GodlyVault
 
+By [farukos](https://github.com/farukos). Part of **Godly SMP**, together with the [resource pack](https://github.com/farukos/godly-smp-pack).
+
 A parkour vault event plugin for Minecraft SMP servers (Paper 1.21.4+, Java 21).
 Three paid difficulty tiers, five themed levels, secret buttons, locked vault doors,
 no fall deaths, no PvP, and `/undo` to put the terrain back.
