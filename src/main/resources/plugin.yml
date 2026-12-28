@@ -1,0 +1,20 @@
+name: GodlyVault
+version: 1.0.0
+main: me.farouk.godlyvault.GodlyVaultPlugin
+api-version: '1.21'
+softdepend: [Vault, Multiverse-Core]
+commands:
+  gv:
+    description: Godly Vault commands
+    usage: /gv <help>
+  undo:
+    description: Remove the Godly Vault and restore the terrain
+    usage: /undo [confirm]
+permissions:
+  godlyvault.admin:
+    default: op
+  godlyvault.play:
+    default: true
+  godlyvault.bypass:
+    description: Ignore containment and block protection
+    default: false

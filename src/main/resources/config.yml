@@ -1,0 +1,51 @@
+# Godly Vault config. Coordinates below are LEVEL-LOCAL:
+#   x 0..8 = across the lane, y 1 = feet height on a platform, z 0 = start of the level (z 23 = gate wall)
+duration-minutes: 20
+
+prices:
+  # type: xp | item | money (money needs the Vault plugin + an economy plugin)
+  easy:   { type: xp,   amount: 10 }
+  medium: { type: item, material: EMERALD, amount: 32 }
+  hard:   { type: item, material: DIAMOND, amount: 24 }
+
+# players of that tier who must stand near a gate for it to open (capped at players of that tier inside)
+gate-players-required: { easy: 1, medium: 1, hard: 1 }
+gate-radius: 4.0
+
+# seconds until a mined node comes back. -1 = one time per event
+node-cooldown-seconds: { easy: 60, medium: 120, hard: -1 }
+
+node-rewards:
+  EMERALD_BLOCK: ["EMERALD:4"]
+  GOLD_BLOCK: ["GOLD_INGOT:6"]
+  DIAMOND_BLOCK: ["DIAMOND:3"]
+
+# "x,y,z,EMERALD_BLOCK|GOLD_BLOCK|DIAMOND_BLOCK"  (keep y=1, on a platform)
+nodes:
+  level1: ["6,1,20,EMERALD_BLOCK"]
+  level2: ["2,1,20,EMERALD_BLOCK"]
+  level3: ["6,1,20,GOLD_BLOCK"]
+  treasury: ["2,1,4,GOLD_BLOCK", "4,1,4,EMERALD_BLOCK", "6,1,4,GOLD_BLOCK"]
+  level4: ["6,1,20,GOLD_BLOCK"]
+  level5: ["2,1,20,DIAMOND_BLOCK"]
+  final: ["2,1,6,DIAMOND_BLOCK", "4,1,6,DIAMOND_BLOCK", "6,1,6,DIAMOND_BLOCK"]
+
+# Button IDs: <tier>.l<level>.secret, hard.l3.seal-left, hard.l3.seal-right (same for l5)
+# "x,y,z,FACING"  FACING = direction the button sticks out. Positions here are shared by all tiers.
+# The default spots rely on blocks the builder places. If you move one, make sure it has a wall behind it.
+buttons:
+  l1: "0,1,22,EAST"      # behind a pillar next to the gate
+  l2: "1,3,0,SOUTH"      # on the wall BEHIND you at the start
+  l3: "0,1,10,EAST"      # side ledge off the parkour path
+  l4: "7,0,17,NORTH"     # under the lip of the end platform
+  l5: "7,2,2,SOUTH"      # back side of the pillar at the start
+  seal-left: "0,2,22,NORTH"
+  seal-right: "8,2,22,NORTH"
+# hard vaults: both seals must be pressed within this many seconds
+seal-window-seconds: 8
+
+# console commands run when a player reaches the final room. %player% and %tier%
+finish-commands:
+  - "give %player% nether_star 1"
+
+allowed-commands: [gv, msg, tell, r, reply]
